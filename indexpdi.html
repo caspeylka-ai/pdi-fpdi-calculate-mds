@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Protein Calculate MDS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --card2:#f8fafc;
+    --text:#101522;
+    --muted:#5d6b85;
+    --accent:#3b82f6;
+    --accent2:#10b981;
+    --danger:#ef4444;
+    --border:#e5e9f2;
+    --yellow:#fbbf24;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:"Inter",system-ui;
+    background:linear-gradient(180deg,#f6f8fc,#eef2ff);
+    color:var(--text);
+}
+
+.container{
+    max-width:1050px;
+    margin:auto;
+    padding:44px 18px 100px;
+}
+
+/* HEADER */
+
+h1{
+    font-size:46px;
+    font-weight:900;
+    margin-bottom:8px;
+    letter-spacing:-1px;
+}
+
+.sub{
+    color:var(--muted);
+    max-width:760px;
+    line-height:1.6;
+    font-size:15px;
+}
+
+/* CARD */
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:26px;
+    margin-top:18px;
+    box-shadow:0 10px 30px rgba(20,30,60,.06);
+}
+
+/* INPUT GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+@media(max-width:850px){
+    .grid{grid-template-columns:1fr}
+}
+
+/* INPUTS */
+
+label{
+    font-size:13px;
+    font-weight:600;
+    color:#374151;
+    margin-bottom:6px;
+    display:block;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    background:#fff;
+    font-size:15px;
+    outline:none;
+}
+
+input::placeholder{
+    color:#c1c7d4;
+}
+
+input:focus,select:focus{
+    border-color:var(--accent);
+}
+
+/* BUTTON */
+
+button{
+    width:100%;
+    margin-top:18px;
+    padding:16px;
+    border:none;
+    border-radius:16px;
+    font-weight:800;
+    font-size:16px;
+    cursor:pointer;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    color:white;
+}
+
+/* RESULT */
+
+.result{
+    display:none;
+    margin-top:20px;
+}
+
+.grid2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+@media(max-width:850px){
+    .grid2{grid-template-columns:1fr}
+}
+
+.box{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:22px;
+}
+
+.big{
+    font-size:44px;
+    font-weight:900;
+}
+
+.small{
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.5;
+}
+
+/* FINAL */
+
+.final{
+    margin-top:18px;
+    padding:26px;
+    border-radius:22px;
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    font-size:15px;
+}
+
+.lamp{
+    font-weight:900;
+    color:#b45309;
+    margin-bottom:8px;
+}
+
+/* WARNING */
+
+.warn{
+    margin-top:10px;
+    padding:12px;
+    border-radius:14px;
+    background:#fef2f2;
+    border:1px solid #fecaca;
+    color:var(--danger);
+    display:none;
+    font-weight:600;
+}
+
+/* chips */
+
+.chip{
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:#fff;
+    font-size:12px;
+    margin-right:6px;
+    margin-top:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Protein Calculate MDS</h1>
+
+<div class="sub">
+Інтерактивна система оцінки білкової щільності продуктів.
+Порівнює їжу між собою без ярликів “корисно/шкідливо” — тільки факти про білок.
+</div>
+
+<div class="card">
+
+<div class="grid">
+
+<div>
+<label>Білок (г на 100 г)</label>
+<input id="protein" type="number" placeholder="0">
+</div>
+
+<div>
+<label>Калорії (ккал на 100 г)</label>
+<input id="calories" type="number" placeholder="0">
+</div>
+
+<div style="grid-column:1/-1">
+
+<label>Тип продукту</label>
+
+<select id="type">
+
+<option value="1.00">Еталонний білок (ізоляти, амінокислоти)</option>
+<option value="0.97">Молочні білкові концентрати</option>
+<option value="0.93">М’ясо / риба / морепродукти</option>
+<option value="0.89">Яйця / молочні продукти</option>
+<option value="0.84">Оброблені м’ясні продукти</option>
+<option value="0.78">Соя / рослинні білки</option>
+<option value="0.70">Бобові</option>
+<option value="0.60">Крохмалисті продукти (картопля, хліб)</option>
+<option value="0.50">Змішані продукти (піца, батончики)</option>
+<option value="0.35">Снеки / солодощі</option>
+<option value="0.20">Майже без білка</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div id="warn" class="warn"></div>
+
+<button onclick="calc()">Розрахувати</button>
+
+<div class="result" id="res">
+
+<div class="grid2">
+
+<div class="box">
+<div class="small">PDI</div>
+<div class="big" id="pdi">0</div>
+<div class="small" id="pdiText"></div>
+</div>
+
+<div class="box">
+<div class="small">FPDI</div>
+<div class="big" id="fpdi">0</div>
+<div class="small" id="fpdiText"></div>
+</div>
+
+</div>
+
+<div class="final">
+<div class="lamp">💡 ПІДСУМКОВИЙ ВИСНОВОК</div>
+<div id="finalText"></div>
+</div>
+
+</div>
+
+</div>
+
+<!-- INFO -->
+
+<div class="card">
+
+<h3>Що таке MDS</h3>
+<div class="small">
+MDS — це спосіб подивитися на їжу не через “калорії”, а через те, наскільки ефективно вона дає білок.
+<br><br>
+Ви не оцінюєте їжу як “погану” або “добру” — ви бачите її функцію в раціоні.
+</div>
+
+<h3>Як читати систему</h3>
+<div class="small">
+• PDI — скільки білка на енергію  
+<br>
+• FPDI — наскільки цей білок реально якісний  
+<br><br>
+Це як “швидкість доставки білка в організм” у порівнянні між продуктами.
+</div>
+
+<hr>
+
+<div class="small">
+💡 Важливо: значення вище еталонного рівня не існує в реальних продуктах.
+Якщо система показує перевищення — це помилка введення або некоректна комбінація.
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Контакт</h3>
+
+<div class="small">
+Розробник: MDS Concept Project  
+<br>
+Email: caspeylka@gmail.com
+<br><br>
+
+<span class="chip">MDS v4 UX System</span>
+<span class="chip">Protein analytics model</span>
+<span class="chip">Concept stage</span>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function clampWarn(pdi){
+
+let warn = document.getElementById("warn");
+
+if(pdi > 100){
+    warn.style.display="block";
+    warn.innerText="⚠ Значення перевищує еталонний рівень — така комбінація не існує в реальних продуктах.";
+}else{
+    warn.style.display="none";
+}
+
+}
+
+function pdiText(v){
+if(v<10) return "Дуже низька білкова щільність";
+if(v<25) return "Низька";
+if(v<40) return "Помірна";
+if(v<60) return "Висока";
+if(v<80) return "Дуже висока";
+return "Еталонна (або помилка вводу)";
+}
+
+function fpdiText(v){
+if(v<15) return "Слабке джерело білка";
+if(v<35) return "Помірне";
+if(v<55) return "Сильне";
+if(v<75) return "Дуже сильне";
+return "Елітне джерело білка";
+}
+
+function finalText(v){
+if(v<15) return "Мінімальний білковий внесок у раціон.";
+if(v<35) return "Допоміжне джерело білка.";
+if(v<55) return "Стабільне повсякденне джерело білка.";
+if(v<75) return "Сильне функціональне джерело білка.";
+return "Максимально ефективне білкове джерело.";
+}
+
+function calc(){
+
+let p = +document.getElementById("protein").value;
+let c = +document.getElementById("calories").value;
+let q = +document.getElementById("type").value;
+
+if(!p || !c){
+    alert("Введи білок і калорії");
+    return;
+}
+
+let pdi = (p/c)*400;
+let fpdi = pdi*q;
+
+clampWarn(pdi);
+
+document.getElementById("res").style.display="block";
+
+document.getElementById("pdi").innerText = pdi.toFixed(1)+"%";
+document.getElementById("fpdi").innerText = fpdi.toFixed(1)+"%";
+
+document.getElementById("pdiText").innerText = pdiText(pdi);
+document.getElementById("fpdiText").innerText = fpdiText(fpdi);
+document.getElementById("finalText").innerText = finalText(fpdi);
+
+}
+
+</script>
+
+</body>
+</html>
